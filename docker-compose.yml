@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_password_change_me}
+      MYSQL_DATABASE: ${DB_NAME:-hotel_booking}
+      MYSQL_USER: ${DB_USER:-aurelia_user}
+      MYSQL_PASSWORD: ${DB_PASS:-local_app_password_change_me}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database_init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-hotel_booking}
+      DB_USER: ${DB_USER:-aurelia_user}
+      DB_PASS: ${DB_PASS:-local_app_password_change_me}
+      # DB_URL can be supplied by cloud providers; local compose builds it from DB_HOST/PORT/NAME.
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:

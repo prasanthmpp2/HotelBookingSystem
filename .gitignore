@@ -1,0 +1,41 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven
+/target/
+
+# IDEs
+/.idea/
+*.iml
+*.ipr
+*.iws
+/.project
+/.classpath
+/.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Tomcat
+logs/
+temp/
+work/
+
+# Node
+node_modules/
+
+# Environment
+.env
+
+# Swap
+*.swp
+
+# Session tokens / browser cookies
+cookies.txt
